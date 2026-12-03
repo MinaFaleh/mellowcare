@@ -43,13 +43,31 @@ h2{font-size:clamp(30px,5vw,42px);text-align:center}
 .how p{margin:0;color:var(--soft);font-size:15px}
 footer{border-top:1px solid var(--line);padding:30px 0;text-align:center;color:var(--soft);font-size:14px}
 footer a{color:var(--ink)}
+.cartbtn{background:var(--btn);color:var(--btntxt);border:0;border-radius:999px;padding:8px 16px;font:inherit;font-size:15px;cursor:pointer;margin-left:18px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;justify-content:flex-end;z-index:50}
+.ov.show{display:flex}
+.panel{background:var(--bg);width:min(420px,100%);height:100%;overflow-y:auto;padding:20px 20px calc(20px + env(safe-area-inset-bottom,0px));padding-top:calc(20px + env(safe-area-inset-top,0px))}
+.ph{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.ph h2{font-size:32px;text-align:left}
+.x{background:none;border:1px solid var(--line);color:var(--ink);border-radius:50%;width:36px;height:36px;font-size:18px;cursor:pointer}
+.crow{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.crow small{color:var(--soft)}
+.qty{display:flex;align-items:center;gap:12px}
+.qty button{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:16px;cursor:pointer}
+.empty{color:var(--soft);padding:16px 0}
+.tot{display:flex;justify-content:space-between;font-weight:500;font-size:18px;padding:14px 0}
+.panel label{display:block;font-size:14px;color:var(--soft);margin-top:10px}
+.panel input,.panel textarea{width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;margin-top:4px}
+.panel .btn{width:100%;margin-top:16px;text-align:center}
+.note{font-size:13px;color:var(--soft);margin:10px 0 0}
+.err{color:#C0392B;font-size:14px;margin:8px 0 0;min-height:1em}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
   <div class="logo">Mellow Care</div>
-  <nav><a href="#shop">Shop</a><a href="#about">About</a><a href="#order">How to order</a></nav>
+  <nav><a href="#shop">Shop</a><a href="#about">About</a><a href="#order">How to order</a><button class="cartbtn" id="openCart">Cart (<span id="cnt">0</span>)</button></nav>
 </header>
 
 <section class="hero">
@@ -77,7 +95,7 @@ footer a{color:var(--ink)}
 
 <section class="how" id="order">
   <div><h3>Choose</h3><p>Pick your favorite products from the shop.</p></div>
-  <div><h3>Message us</h3><p>Tap Order and send us a DM on Instagram.</p></div>
+  <div><h3>Message us</h3><p>Add products to your cart, tap Confirm order, and send us the message on Instagram.</p></div>
   <div><h3>Get it delivered</h3><p>We confirm your order and deliver anywhere in Egypt.</p></div>
 </section>
 </div>
@@ -88,6 +106,18 @@ footer a{color:var(--ink)}
     <p>Egypt &#8226; Mellow Care &copy; 2026</p>
   </div>
 </footer>
+
+<div class="ov" id="ov"><div class="panel" role="dialog" aria-label="Your cart">
+  <div class="ph"><h2>Your cart</h2><button class="x" id="closeCart" aria-label="Close cart">&times;</button></div>
+  <div id="clist"></div>
+  <div class="tot"><span>Total</span><span><span id="ctotal">0</span> EGP</span></div>
+  <label for="cn">Your name</label><input id="cn" autocomplete="name">
+  <label for="cp">Phone number</label><input id="cp" type="tel" autocomplete="tel">
+  <label for="ca">Address</label><textarea id="ca" rows="2" autocomplete="street-address"></textarea>
+  <p class="err" id="err"></p>
+  <button class="btn" id="confirm">Confirm order</button>
+  <p class="note">Delivery cost is added when we confirm your order. Your order message opens in Instagram. If it comes empty, paste it, it is already copied.</p>
+</div></div>
 
 <script>
 var products=[
@@ -104,7 +134,7 @@ function render(f){
   grid.innerHTML="";
   products.filter(function(x){return f==="all"||x.c===f}).forEach(function(x){
     var el=document.createElement("article");el.className="item";
-    el.innerHTML='<div class="pic">'+x.c+'</div><div class="info"><h3>'+x.n+'</h3><p>'+x.d+'</p><div class="price">'+x.p+' EGP</div><a class="btn" target="_blank" rel="noopener" href="'+msg(x.n)+'">Order on Instagram</a></div>';
+    el.innerHTML='<div class="pic">'+x.c+'</div><div class="info"><h3>'+x.n+'</h3><p>'+x.d+'</p><div class="price">'+x.p+' EGP</div><button class="btn add" data-n="'+x.n+'">Add to cart</button></div>';
     grid.appendChild(el);
   });
 }
@@ -114,6 +144,49 @@ document.querySelectorAll(".tab").forEach(function(b){
     render(b.dataset.f);
   });
 });
+var cart={};
+var ov=document.getElementById("ov"),clist=document.getElementById("clist");
+function sums(){var t=0,c=0;products.forEach(function(p){var q=cart[p.n]||0;t+=q*p.p;c+=q});return[t,c]}
+function draw(){
+  var r=sums();
+  document.getElementById("cnt").textContent=r[1];
+  document.getElementById("ctotal").textContent=r[0];
+  clist.innerHTML="";
+  products.forEach(function(p){
+    var q=cart[p.n];if(!q)return;
+    var row=document.createElement("div");row.className="crow";
+    row.innerHTML='<span>'+p.n+'<br><small>'+p.p+' EGP</small></span><span class="qty"><button data-n="'+p.n+'" data-d="-1" aria-label="Remove one">-</button>'+q+'<button data-n="'+p.n+'" data-d="1" aria-label="Add one">+</button></span>';
+    clist.appendChild(row);
+  });
+  if(!r[1])clist.innerHTML='<p class="empty">Your cart is empty. Add a product from the shop.</p>';
+}
+grid.addEventListener("click",function(e){
+  var b=e.target.closest(".add");if(!b)return;
+  var n=b.dataset.n;cart[n]=(cart[n]||0)+1;draw();
+  b.textContent="Added";setTimeout(function(){b.textContent="Add to cart"},900);
+});
+clist.addEventListener("click",function(e){
+  var b=e.target.closest("button[data-n]");if(!b)return;
+  var n=b.dataset.n;cart[n]=Math.max(0,(cart[n]||0)+Number(b.dataset.d));
+  if(!cart[n])delete cart[n];draw();
+});
+document.getElementById("openCart").addEventListener("click",function(){ov.classList.add("show")});
+document.getElementById("closeCart").addEventListener("click",function(){ov.classList.remove("show")});
+ov.addEventListener("click",function(e){if(e.target===ov)ov.classList.remove("show")});
+document.getElementById("confirm").addEventListener("click",function(){
+  var r=sums(),err=document.getElementById("err");
+  var nm=document.getElementById("cn").value.trim(),ph=document.getElementById("cp").value.trim(),ad=document.getElementById("ca").value.trim();
+  if(!r[1]){err.textContent="Your cart is empty. Add a product first.";return}
+  if(!nm||!ph||!ad){err.textContent="Please fill in your name, phone number and address.";return}
+  err.textContent="";
+  var lines=["Hi Mellow Care, I want to order:"];
+  products.forEach(function(p){var q=cart[p.n];if(q)lines.push(q+" x "+p.n+" = "+(q*p.p)+" EGP")});
+  lines.push("Total: "+r[0]+" EGP (delivery not included)","Name: "+nm,"Phone: "+ph,"Address: "+ad);
+  var text=lines.join("\n");
+  try{navigator.clipboard.writeText(text)}catch(x){}
+  window.open("https://ig.me/m/themellowcare?text="+encodeURIComponent(text),"_blank");
+});
+draw();
 render("all");
 </script>
 </body>
