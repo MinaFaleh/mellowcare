@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mellow Care | Skincare, Haircare, Bodycare for Him & Her</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FAF1E8;--card:#F2E4D6;--ink:#5A3F31;--soft:#8C6F5E;--line:#D9C3B1;--btn:#5A3F31;--btntxt:#FAF1E8;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2A1F19;--card:#38291F;--ink:#F3E4D4;--soft:#BFA692;--line:#52403A;--btn:#F3E4D4;--btntxt:#2A1F19;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#2A1F19;--card:#38291F;--ink:#F3E4D4;--soft:#BFA692;--line:#52403A;--btn:#F3E4D4;--btntxt:#2A1F19;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Jost,system-ui,sans-serif;line-height:1.6}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;margin:0;line-height:1.1}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}
+.logo{font-family:"Cormorant Garamond",Georgia,serif;font-size:26px;font-weight:600}
+nav a{color:var(--ink);text-decoration:none;margin-left:18px;font-size:15px}
+.hero{padding:72px 0 56px;text-align:center}
+.hero h1{font-size:clamp(44px,9vw,84px)}
+.hero p.script{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:clamp(22px,4vw,30px);color:var(--soft);margin:10px 0 0}
+.hero p.sub{max-width:460px;margin:18px auto 28px;color:var(--soft)}
+.btn{display:inline-block;background:var(--btn);color:var(--btntxt);padding:12px 26px;border-radius:999px;text-decoration:none;font-weight:500;border:0;font:inherit;font-weight:500;cursor:pointer}
+.btn:focus-visible,.tab:focus-visible,nav a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+h2{font-size:clamp(30px,5vw,42px);text-align:center}
+.tabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:22px 0 30px}
+.tab{background:none;border:1px solid var(--line);color:var(--ink);padding:8px 20px;border-radius:999px;font:inherit;cursor:pointer}
+.tab[aria-pressed="true"]{background:var(--btn);color:var(--btntxt);border-color:var(--btn)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:22px}
+.item{background:var(--card);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.pic{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:20px;color:var(--soft);background:linear-gradient(160deg,var(--line),var(--card))}
+.info{padding:16px;display:flex;flex-direction:column;gap:4px;flex:1}
+.info h3{font-size:23px}
+.info p{margin:0;color:var(--soft);font-size:14px}
+.price{margin-top:auto;padding-top:10px;font-weight:500}
+.info .btn{margin-top:10px;text-align:center;padding:10px}
+.about{padding:72px 0 56px;text-align:center}
+.about p{max-width:540px;margin:16px auto 0;color:var(--soft)}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:22px;padding:8px 0 64px;text-align:center}
+.how h3{font-size:24px;margin-bottom:4px}
+.how p{margin:0;color:var(--soft);font-size:15px}
+footer{border-top:1px solid var(--line);padding:30px 0;text-align:center;color:var(--soft);font-size:14px}
+footer a{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="logo">Mellow Care</div>
+  <nav><a href="#shop">Shop</a><a href="#about">About</a><a href="#order">How to order</a></nav>
+</header>
+
+<section class="hero">
+  <h1>Mellow Care</h1>
+  <p class="script">For Him &amp; Her</p>
+  <p class="sub">Your daily dose of self-care. Skincare, haircare and bodycare, curated with care and made for you.</p>
+  <a class="btn" href="#shop">Shop now</a>
+</section>
+
+<section id="shop">
+  <h2>Our products</h2>
+  <div class="tabs" role="group" aria-label="Filter products">
+    <button class="tab" data-f="all" aria-pressed="true">All</button>
+    <button class="tab" data-f="Skincare" aria-pressed="false">Skincare</button>
+    <button class="tab" data-f="Haircare" aria-pressed="false">Haircare</button>
+    <button class="tab" data-f="Bodycare" aria-pressed="false">Bodycare</button>
+  </div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section class="about" id="about">
+  <h2>Made for your daily routine</h2>
+  <p>Mellow Care started with a simple idea: self-care should feel easy and personal. We pick products for skin, hair and body that work for both him and her, so everyone can enjoy a calm moment every day.</p>
+</section>
+
+<section class="how" id="order">
+  <div><h3>Choose</h3><p>Pick your favorite products from the shop.</p></div>
+  <div><h3>Message us</h3><p>Tap Order and send us a DM on Instagram.</p></div>
+  <div><h3>Get it delivered</h3><p>We confirm your order and deliver anywhere in Egypt.</p></div>
+</section>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p>Follow us on <a href="https://www.instagram.com/themellowcare/" target="_blank" rel="noopener">Instagram @themellowcare</a></p>
+    <p>Egypt &#8226; Mellow Care &copy; 2026</p>
+  </div>
+</footer>
+
+<script>
+var products=[
+ {n:"Gentle Face Wash",c:"Skincare",d:"Daily cleanser for fresh skin",p:250},
+ {n:"Hydrating Moisturizer",c:"Skincare",d:"Light cream for all skin types",p:320},
+ {n:"Nourishing Hair Oil",c:"Haircare",d:"Adds shine and softness",p:280},
+ {n:"Smooth Shampoo",c:"Haircare",d:"Gentle for everyday use",p:220},
+ {n:"Hand Cream",c:"Bodycare",d:"Soft hands, light scent",p:150},
+ {n:"Body Mist",c:"Bodycare",d:"A fresh scent all day",p:350}
+];
+var grid=document.getElementById("grid");
+function msg(n){return "https://ig.me/m/themellowcare?text="+encodeURIComponent("Hi Mellow Care, I want to order: "+n)}
+function render(f){
+  grid.innerHTML="";
+  products.filter(function(x){return f==="all"||x.c===f}).forEach(function(x){
+    var el=document.createElement("article");el.className="item";
+    el.innerHTML='<div class="pic">'+x.c+'</div><div class="info"><h3>'+x.n+'</h3><p>'+x.d+'</p><div class="price">'+x.p+' EGP</div><a class="btn" target="_blank" rel="noopener" href="'+msg(x.n)+'">Order on Instagram</a></div>';
+    grid.appendChild(el);
+  });
+}
+document.querySelectorAll(".tab").forEach(function(b){
+  b.addEventListener("click",function(){
+    document.querySelectorAll(".tab").forEach(function(t){t.setAttribute("aria-pressed",t===b)});
+    render(b.dataset.f);
+  });
+});
+render("all");
+</script>
+</body>
+</html>
