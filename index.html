@@ -67,6 +67,7 @@ footer a{color:var(--ink)}
 .hero{--ink:#604635;--soft:#604635;--btn:#604635;--btntxt:#FAF1E8;color:var(--ink);background:#FAF1E8;border-radius:36px;margin-top:16px;padding-left:20px;padding-right:20px}
 .wordmark{display:block;width:min(420px,100%);height:auto;margin:0 auto}
 #shop{background:#FFFFFF;padding:44px 0}
+img.pic{display:block;width:100%;height:auto;object-fit:cover}
 </style>
 </head>
 <body>
@@ -134,6 +135,7 @@ footer a{color:var(--ink)}
 <script>
 /* g says who the product is for: "man", "woman" or "both" */
 var products=[
+ {n:"Fresh & Clean Box",c:"Bundle",g:"both",img:"fresh-clean-box.jpg",d:"Your daily essentials for a fresh & clean feeling!<br>Vanilla Shower Gel | Exfoliating Glove | Face Cleanser | Cherry Deodorant",p:799},
  {n:"Gentle Face Wash",c:"Skincare",g:"both",d:"Daily cleanser for fresh skin",p:250},
  {n:"Hydrating Moisturizer",c:"Skincare",g:"both",d:"Light cream for all skin types",p:320},
  {n:"Nourishing Hair Oil",c:"Haircare",g:"woman",d:"Adds shine and softness",p:280},
@@ -146,7 +148,8 @@ function render(f){
   grid.innerHTML="";
   products.filter(function(x){return f==="all"||x.g==="both"||x.g===f}).forEach(function(x){
     var el=document.createElement("article");el.className="item";
-    el.innerHTML='<div class="pic">'+x.c+'</div><div class="info"><h3>'+x.n+'</h3><p>'+x.d+'</p><div class="price">'+x.p+' EGP</div><button class="btn add" data-n="'+x.n+'">Add to cart</button></div>';
+    var pic=x.img?'<img class="pic" src="images/'+x.img+'" alt="'+x.n+'">':'<div class="pic">'+x.c+'</div>';
+    el.innerHTML=pic+'<div class="info"><h3>'+x.n+'</h3><p>'+x.d+'</p><div class="price">'+x.p+' EGP</div><button class="btn add" data-n="'+x.n+'">Add to cart</button></div>';
     grid.appendChild(el);
   });
 }
