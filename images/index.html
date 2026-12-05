@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mellow Care | Skincare, Haircare, Bodycare for Him & Her</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFFFFF;--card:#F4F0E7;--ink:#6B5447;--soft:#7D695D;--line:#E3DACB;--btn:#6B5447;--btntxt:#FFFFFF;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Jost,system-ui,sans-serif;line-height:1.6}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;margin:0;line-height:1.1}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}
+.logo{font-family:"Cormorant Garamond",Georgia,serif;font-size:26px;font-weight:600;white-space:nowrap}
+nav{display:flex;align-items:center}
+nav a{color:var(--ink);text-decoration:none;margin-left:18px;font-size:15px;white-space:nowrap}
+.hero{padding:72px 0 56px;text-align:center}
+.hero p.script{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:clamp(22px,4vw,30px);color:var(--soft);margin:10px 0 0}
+.hero p.sub{max-width:460px;margin:18px auto 28px;color:var(--soft)}
+.btn{display:inline-block;background:var(--btn);color:var(--btntxt);padding:12px 26px;border-radius:999px;text-decoration:none;font-weight:500;border:0;font:inherit;font-weight:500;cursor:pointer}
+.btn:focus-visible,.tab:focus-visible,nav a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+h2{font-size:clamp(30px,5vw,42px);text-align:center}
+.tabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:22px 0 30px}
+.tab{background:none;border:1px solid var(--line);color:var(--ink);padding:8px 20px;border-radius:999px;font:inherit;cursor:pointer}
+.tab[aria-pressed="true"]{background:var(--btn);color:var(--btntxt);border-color:var(--btn)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:22px}
+.item{background:var(--card);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.pic{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:20px;color:var(--soft);background:linear-gradient(160deg,var(--line),var(--card))}
+.info{padding:16px;display:flex;flex-direction:column;gap:4px;flex:1}
+.info h3{font-size:23px}
+.info p{margin:0;color:var(--soft);font-size:14px}
+.price{margin-top:auto;padding-top:10px;font-weight:500}
+.info .btn{margin-top:10px;text-align:center;padding:10px}
+.about{padding:72px 0 56px;text-align:center}
+.about p{max-width:540px;margin:16px auto 0;color:var(--soft)}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:22px;padding:8px 0 64px;text-align:center}
+.how h3{font-size:24px;margin-bottom:4px}
+.how p{margin:0;color:var(--soft);font-size:15px}
+footer{border-top:1px solid var(--line);padding:30px 0;text-align:center;color:var(--soft);font-size:14px}
+footer a{color:var(--ink)}
+.cartbtn{background:var(--btn);color:var(--btntxt);border:0;border-radius:999px;padding:8px 16px;font:inherit;font-size:15px;cursor:pointer;margin-left:18px;white-space:nowrap}
+@media (max-width:560px){
+  nav{width:100%;justify-content:space-between}
+  nav a{margin-left:0;font-size:14px}
+  .cartbtn{margin-left:0;padding:6px 12px;font-size:14px}
+}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;justify-content:flex-end;z-index:50}
+.ov.show{display:flex}
+.panel{background:var(--bg);width:min(420px,100%);height:100%;overflow-y:auto;padding:20px 20px calc(20px + env(safe-area-inset-bottom,0px));padding-top:calc(20px + env(safe-area-inset-top,0px))}
+.ph{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.ph h2{font-size:32px;text-align:left}
+.x{background:none;border:1px solid var(--line);color:var(--ink);border-radius:50%;width:36px;height:36px;font-size:18px;cursor:pointer}
+.crow{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.crow small{color:var(--soft)}
+.qty{display:flex;align-items:center;gap:12px}
+.qty button{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:16px;cursor:pointer}
+.empty{color:var(--soft);padding:16px 0}
+.tot{display:flex;justify-content:space-between;font-weight:500;font-size:18px;padding:14px 0}
+.panel label{display:block;font-size:14px;color:var(--soft);margin-top:10px}
+.panel input,.panel textarea{width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;margin-top:4px}
+.panel .btn{width:100%;margin-top:16px;text-align:center}
+.note{font-size:13px;color:var(--soft);margin:10px 0 0}
+.err{color:#C0392B;font-size:14px;margin:8px 0 0;min-height:1em}
+.hero{--ink:#604635;--soft:#604635;--btn:#604635;--btntxt:#FAF1E8;color:var(--ink);background:#FAF1E8;border-radius:36px;margin-top:16px;padding-left:20px;padding-right:20px}
+.wordmark{display:block;width:min(420px,100%);height:auto;margin:0 auto}
+#shop{background:#FFFFFF;padding:44px 0}
+img.pic{display:block;width:100%;height:auto;object-fit:cover}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="logo">Mellow Care</div>
+  <nav><a href="#shop">Shop</a><a href="#about">About</a><a href="#order">How to order</a><button class="cartbtn" id="openCart">Cart (<span id="cnt">0</span>)</button></nav>
+</header>
+
+<section class="hero">
+  <h1><svg class="wordmark" viewBox="0 0 916 506" role="img" aria-label="Mellow Care"><path fill="#AD927F" fill-rule="evenodd" d="M274.1 201.2C273.9 196.3 279.4 179.0 285.2 166.0C300.5 131.3 325.5 104.4 365.2 79.5C372.2 75.1 377.7 71.4 377.6 71.2C376.7 70.3 340.7 89.0 331.7 95.0C315.2 106.1 299.5 122.0 291.9 135.6C290.2 138.6 288.7 141.0 288.6 141.0C288.5 141.0 288.4 134.1 288.5 125.8C288.8 94.9 299.1 73.5 321.4 57.0C336.6 45.9 349.0 41.3 383.5 34.0C405.5 29.4 425.6 21.4 437.1 12.7C439.9 10.6 442.4 9.1 442.6 9.3C443.5 10.2 433.1 48.2 428.2 61.5C416.5 93.8 392.3 119.2 362.8 130.1C355.7 132.7 351.1 133.9 330.5 138.6C305.5 144.3 291.6 159.3 276.9 196.5C275.3 200.6 274.1 202.5 274.1 201.2Z"/><path fill="#604635" fill-rule="evenodd" d="M272.0 498.0C233.3 493.9 203.6 470.5 193.8 436.3C190.3 424.3 190.6 403.9 194.4 391.5C204.9 357.0 232.9 335.0 271.3 330.9C287.7 329.2 301.0 331.6 325.5 340.7C333.8 343.8 343.4 347.1 347.0 348.0L353.5 349.7L354.2 358.6C355.5 376.4 355.6 386.0 354.3 386.0C353.7 386.0 351.5 383.0 349.4 379.2C336.7 356.3 320.3 342.8 299.7 338.6C249.8 328.3 212.0 378.6 227.0 435.3C241.8 491.3 305.0 508.5 346.1 467.8C350.4 463.6 355.0 458.3 356.4 456.1C361.4 448.2 364.7 449.8 360.5 458.1C346.1 486.4 311.4 502.1 272.0 498.0ZM395.0 496.6C372.3 490.5 365.9 462.1 383.3 444.7C392.0 435.9 405.2 429.7 436.0 419.8L452.5 414.5L452.3 405.7C452.1 390.8 445.9 381.9 433.9 379.0C417.3 375.0 402.0 385.4 402.0 400.8C402.0 410.3 393.6 416.4 386.0 412.5C379.9 409.4 379.1 401.2 384.1 393.7C399.9 369.9 449.2 365.7 469.5 386.5C478.2 395.5 478.3 396.0 479.0 438.5C479.5 472.9 479.6 475.8 481.5 479.5C483.9 484.2 487.6 485.6 492.6 483.5C500.8 480.1 494.4 489.3 485.1 494.3C468.2 503.5 453.0 494.4 453.0 475.1L453.0 470.6L444.6 479.1C429.2 494.7 411.2 501.0 395.0 496.6ZM634.8 496.4C588.8 485.3 575.7 424.1 611.9 389.3C642.4 359.9 695.9 374.7 704.1 414.8C706.3 425.3 709.9 424.5 660.0 424.8L616.7 425.0L617.3 432.8C618.3 446.4 623.0 457.7 631.7 467.0C651.3 488.2 683.5 484.7 700.6 459.6C705.6 452.3 706.7 456.6 702.1 465.4C688.7 490.7 662.0 503.0 634.8 496.4ZM498.0 496.2C498.0 495.8 500.3 494.4 503.1 493.2C512.0 489.1 512.0 489.5 512.0 441.6C512.0 393.8 512.0 394.0 502.9 389.8C500.2 388.5 498.0 387.2 498.0 386.9C498.0 386.6 506.3 383.2 516.5 379.5C531.6 374.1 535.3 373.0 536.5 374.0C537.7 375.0 538.0 378.0 538.0 388.6C538.0 396.0 538.3 402.0 538.8 402.0C539.2 402.0 541.0 399.4 542.9 396.3C551.9 381.5 563.9 373.6 577.1 373.8C592.1 374.0 599.9 386.6 591.7 397.4C586.0 404.8 578.0 404.6 570.8 396.9C566.1 391.8 566.0 391.7 561.0 392.2C551.4 393.2 543.8 400.7 539.9 413.4C537.8 420.1 537.7 421.5 538.3 451.7C538.8 477.8 539.2 483.6 540.6 486.5C542.3 490.1 546.6 493.3 551.2 494.4C559.3 496.3 552.2 497.0 526.0 497.0C510.6 497.0 498.0 496.7 498.0 496.2ZM434.1 478.1C440.3 475.2 446.7 469.6 450.2 464.1L453.0 459.6L453.0 439.9L453.0 420.1L448.0 421.6C419.3 430.1 402.8 442.8 400.5 458.1C399.2 467.0 404.9 477.7 412.4 480.0C417.5 481.6 428.9 480.6 434.1 478.1ZM675.4 410.0C675.2 397.1 670.3 387.6 661.1 382.2C649.1 375.2 629.8 381.7 623.0 395.1C620.6 399.7 617.0 412.5 617.0 416.2L617.0 419.0L646.2 418.8L675.5 418.5L675.4 410.0ZM365.0 338.9C350.0 337.2 333.0 331.2 303.5 317.2C273.3 303.0 263.4 299.1 246.1 295.1C214.9 287.7 183.5 295.2 163.4 314.8C159.8 318.3 156.7 321.0 156.5 320.8C155.7 320.1 166.7 304.5 172.0 298.7C199.9 268.2 242.4 263.3 285.8 285.5C295.0 290.2 298.2 292.0 321.7 306.7C356.2 328.1 372.2 333.9 396.7 334.1L408.5 334.2L402.8 336.0C391.6 339.7 379.7 340.6 365.0 338.9ZM12.0 327.0L7.5 326.4L12.0 325.1C14.5 324.5 17.4 323.6 18.5 323.3C30.5 319.9 37.6 310.8 40.0 295.9C41.3 287.7 42.1 185.2 41.0 165.0C40.1 147.2 35.8 141.8 18.7 136.5C13.9 135.1 10.0 133.4 10.0 132.9C10.0 132.3 20.8 132.0 40.0 132.2C75.3 132.6 70.3 130.3 82.3 151.0C97.7 177.7 125.6 226.3 140.0 251.8C147.9 265.6 154.6 277.0 154.9 277.0C155.5 277.0 168.7 252.4 187.1 217.0C191.2 209.0 198.8 194.6 204.0 185.0C209.1 175.4 216.9 160.5 221.2 152.0C232.5 130.1 228.9 132.0 260.1 132.0C274.8 132.0 286.0 132.4 286.0 132.9C286.0 133.4 282.5 134.6 278.2 135.5C268.5 137.7 264.3 140.2 261.9 145.4C260.2 149.2 260.0 153.1 260.0 207.3C260.0 263.7 260.0 265.1 258.1 264.5C253.5 263.1 243.7 262.0 234.8 262.0L225.0 262.0L225.0 211.8L225.0 161.5L219.7 171.5C208.8 192.0 180.0 245.9 174.8 255.5C150.3 300.8 139.5 319.9 138.8 319.2C137.6 318.0 107.4 266.8 62.2 189.5C56.4 179.6 51.1 170.6 50.3 169.5C47.9 166.0 48.9 295.6 51.4 303.0C55.2 314.6 60.8 320.0 73.4 324.2L81.5 326.9L72.5 327.0C42.9 327.5 15.9 327.4 12.0 327.0ZM741.2 325.2C740.1 324.3 736.0 316.5 732.2 308.0C722.6 286.6 705.8 249.1 699.0 233.5C687.8 208.1 684.6 202.8 677.4 198.3C675.0 196.8 673.0 195.2 673.0 194.8C673.0 194.3 686.3 194.0 702.5 194.0C718.7 194.0 732.0 194.2 732.0 194.5C732.0 194.8 730.4 195.7 728.4 196.5C721.3 199.4 719.0 204.6 721.4 212.0C723.2 217.5 730.5 234.9 744.0 266.0C749.6 278.9 754.9 291.0 755.7 292.9C756.5 294.8 757.5 295.9 758.0 295.4C758.5 294.9 763.6 283.3 769.4 269.7C775.2 256.1 780.7 243.6 781.5 242.1C782.9 239.4 782.6 238.6 775.9 223.4C768.1 205.7 766.0 202.4 759.6 198.3C757.1 196.8 755.1 195.2 755.0 194.8C755.0 194.3 768.0 194.0 784.0 194.0C800.0 194.0 813.0 194.2 813.0 194.5C813.0 194.7 811.2 195.9 809.1 197.0C800.8 201.2 800.2 205.5 805.9 219.7C817.2 247.8 838.1 296.0 839.1 296.0C839.5 296.0 841.6 291.8 843.8 286.8C846.0 281.7 850.7 271.0 854.3 263.0C873.3 219.8 875.8 204.0 864.4 196.9C862.5 195.8 861.2 194.5 861.5 194.0C862.2 192.9 905.2 192.8 906.9 193.9C908.0 194.6 906.8 195.6 902.1 197.9C890.3 203.9 883.8 211.9 876.0 229.7C867.3 249.7 856.1 274.7 852.7 282.0C845.7 297.0 837.2 315.6 835.6 319.5C833.2 325.1 831.2 327.0 827.5 327.0C822.7 327.0 822.8 327.1 810.5 300.5C808.5 296.1 805.5 289.6 804.0 286.0C791.8 257.9 785.0 244.5 785.0 248.9C785.0 249.9 779.4 262.9 765.5 294.5C755.3 317.5 751.9 324.5 750.3 325.8C747.9 327.5 743.6 327.3 741.2 325.2ZM594.0 324.5C538.9 313.4 519.1 251.1 558.5 212.5C596.9 174.8 663.2 189.6 679.3 239.5C695.1 288.2 647.8 335.3 594.0 324.5ZM408.0 322.0L405.5 321.3L408.3 320.1C409.9 319.5 411.5 319.0 411.9 319.0C414.8 319.0 420.9 311.6 421.9 306.9C423.2 300.9 423.4 171.8 422.1 165.1C421.0 159.4 418.3 155.9 413.2 153.5C410.9 152.4 409.0 151.2 409.0 150.8C409.0 150.4 413.4 147.8 418.8 145.1C424.1 142.4 432.3 137.9 437.0 135.1C446.5 129.4 447.5 129.2 449.0 131.9C449.7 133.2 450.0 162.1 450.0 218.7C450.0 277.5 450.3 304.7 451.1 307.5C452.5 312.6 458.8 318.7 463.5 319.6C472.7 321.3 466.1 322.0 440.6 322.0C425.5 322.0 412.6 322.2 411.8 322.4C411.1 322.6 409.4 322.5 408.0 322.0ZM476.5 321.0C476.8 320.4 477.5 320.0 478.1 320.0C481.9 320.0 488.1 315.5 490.2 311.2L492.5 306.5L492.8 238.6C493.0 191.4 492.8 169.1 492.0 165.4C490.6 159.0 487.3 154.6 482.5 153.0C477.6 151.4 478.1 150.5 486.2 146.4C490.2 144.4 498.6 139.8 504.8 136.3C511.0 132.7 516.7 130.1 517.5 130.4C518.7 130.8 519.0 143.7 519.3 217.7C519.5 288.4 519.9 305.2 521.0 308.3C522.7 313.0 527.7 317.5 533.0 319.1C535.2 319.8 537.0 320.7 537.0 321.2C537.0 321.6 523.2 322.0 506.4 322.0C486.3 322.0 476.1 321.7 476.5 321.0ZM624.6 317.5C641.0 309.5 650.0 288.9 650.1 259.2C650.3 220.8 634.6 196.7 609.5 196.7C584.2 196.7 569.5 219.3 569.6 258.5C569.7 293.2 580.2 313.8 600.9 319.7C607.5 321.6 618.3 320.5 624.6 317.5ZM362.4 317.1C350.8 312.5 338.0 305.6 320.3 294.2C311.1 288.2 300.3 281.5 296.4 279.2C288.2 274.4 288.3 274.5 287.4 264.2C284.9 233.9 302.7 206.2 331.8 195.2C341.4 191.6 358.2 191.4 368.5 194.9C389.3 202.0 402.9 217.8 406.4 239.0C407.6 246.1 409.6 245.8 359.7 246.3C335.0 246.6 314.6 247.1 314.3 247.3C313.3 248.4 316.1 265.1 318.4 272.0C331.2 309.8 377.8 317.4 400.6 285.4C407.0 276.5 409.3 277.3 405.0 286.9C398.9 300.3 386.0 313.0 373.0 318.3C369.7 319.7 369.0 319.6 362.4 317.1ZM376.0 232.5C376.0 206.5 356.7 191.5 335.4 200.9C324.8 205.6 317.6 216.9 315.1 232.7C314.6 235.9 314.4 238.8 314.7 239.2C314.9 239.7 328.8 240.0 345.6 240.0L376.0 240.0L376.0 232.5Z"/></svg></h1>
+  <p class="script">For Him &amp; Her</p>
+  <p class="sub">Your daily dose of self-care. Skincare, haircare and bodycare, curated with care and made for you.</p>
+  <a class="btn" href="#shop">Shop now</a>
+</section>
+
+<section id="shop">
+  <h2>Our products</h2>
+  <div class="tabs" role="group" aria-label="Filter products">
+    <button class="tab" data-f="all" aria-pressed="true">All</button>
+    <button class="tab" data-f="man" aria-pressed="false">Man</button>
+    <button class="tab" data-f="woman" aria-pressed="false">Woman</button>
+  </div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section class="about" id="about">
+  <h2>Made for your daily routine</h2>
+  <p>Mellow Care started with a simple idea: self-care should feel easy and personal. We pick products for skin, hair and body that work for both him and her, so everyone can enjoy a calm moment every day.</p>
+</section>
+
+<section class="how" id="order">
+  <div><h3>Choose</h3><p>Pick your favorite products from the shop.</p></div>
+  <div><h3>Message us</h3><p>Add products to your cart, tap Confirm order, and send us the message on WhatsApp.</p></div>
+  <div><h3>Get it delivered</h3><p>We confirm your order and deliver anywhere in Egypt.</p></div>
+</section>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p>Follow us on <a href="https://www.instagram.com/themellowcare/" target="_blank" rel="noopener">Instagram @themellowcare</a></p>
+    <p>Egypt &#8226; Mellow Care &copy; 2026</p>
+  </div>
+</footer>
+
+<div class="ov" id="ov"><div class="panel" role="dialog" aria-label="Your cart">
+  <div class="ph"><h2>Your cart</h2><button class="x" id="closeCart" aria-label="Close cart">&times;</button></div>
+  <div id="clist"></div>
+  <div class="tot"><span>Total</span><span><span id="ctotal">0</span> EGP</span></div>
+  <label for="cn">Your name</label><input id="cn" autocomplete="name">
+  <label for="cp">Phone number</label><input id="cp" type="tel" autocomplete="tel" placeholder="01012345678">
+  <label for="ca">Address</label><textarea id="ca" rows="2" autocomplete="street-address"></textarea>
+  <p class="err" id="err" role="alert"></p>
+  <button class="btn" id="confirm">Confirm order</button>
+  <div id="done" hidden>
+    <p class="note">Your order is ready. Tap Send on WhatsApp and press Send. You can also copy it and send it on Instagram.</p>
+    <textarea id="otext" rows="8" readonly></textarea>
+    <a class="btn" id="waBtn" href="https://wa.me/201289986862" target="_blank" rel="noopener">Send on WhatsApp</a>
+    <button class="btn" id="copyBtn">Copy order message</button>
+    <a class="btn" href="https://ig.me/m/themellowcare" target="_blank" rel="noopener">Open Instagram chat</a>
+  </div>
+  <p class="note">Delivery cost is added when we confirm your order.</p>
+</div></div>
+
+<script>
+/* g says who the product is for: "man", "woman" or "both" */
+var products=[
+ {n:"Fresh & Clean Box",c:"Bundle",g:"both",img:"fresh-clean-box.jpg",d:"Your daily essentials for a fresh & clean feeling!<br>Vanilla Shower Gel | Exfoliating Glove | Face Cleanser | Cherry Deodorant",p:799},
+ {n:"Gentle Face Wash",c:"Skincare",g:"both",d:"Daily cleanser for fresh skin",p:250},
+ {n:"Hydrating Moisturizer",c:"Skincare",g:"both",d:"Light cream for all skin types",p:320},
+ {n:"Nourishing Hair Oil",c:"Haircare",g:"woman",d:"Adds shine and softness",p:280},
+ {n:"Smooth Shampoo",c:"Haircare",g:"man",d:"Gentle for everyday use",p:220},
+ {n:"Hand Cream",c:"Bodycare",g:"both",d:"Soft hands, light scent",p:150},
+ {n:"Body Mist",c:"Bodycare",g:"woman",d:"A fresh scent all day",p:350}
+];
+var grid=document.getElementById("grid");
+function render(f){
+  grid.innerHTML="";
+  products.filter(function(x){return f==="all"||x.g==="both"||x.g===f}).forEach(function(x){
+    var el=document.createElement("article");el.className="item";
+    var pic=x.img?'<img class="pic" src="images/'+x.img+'" alt="'+x.n+'">':'<div class="pic">'+x.c+'</div>';
+    el.innerHTML=pic+'<div class="info"><h3>'+x.n+'</h3><p>'+x.d+'</p><div class="price">'+x.p+' EGP</div><button class="btn add" data-n="'+x.n+'">Add to cart</button></div>';
+    grid.appendChild(el);
+  });
+}
+document.querySelectorAll(".tab").forEach(function(b){
+  b.addEventListener("click",function(){
+    document.querySelectorAll(".tab").forEach(function(t){t.setAttribute("aria-pressed",t===b)});
+    render(b.dataset.f);
+  });
+});
+var ov=document.getElementById("ov"),clist=document.getElementById("clist");
+
+/* The cart is saved in this browser, so a refresh does not lose it */
+var KEY="mellowcare-cart";
+function loadCart(){
+  var out={};
+  try{
+    var saved=JSON.parse(localStorage.getItem(KEY))||{};
+    products.forEach(function(p){
+      var q=saved[p.n];
+      if(Number.isInteger(q)&&q>0)out[p.n]=q;
+    });
+  }catch(e){}
+  return out;
+}
+function saveCart(){try{localStorage.setItem(KEY,JSON.stringify(cart))}catch(e){}}
+var cart=loadCart();
+
+/* Hide an order message that no longer matches the cart or the form */
+function clearOrder(){
+  document.getElementById("done").hidden=true;
+  document.getElementById("otext").value="";
+  document.getElementById("waBtn").href="https://wa.me/201289986862";
+  document.getElementById("err").textContent="";
+}
+
+function sums(){var t=0,c=0;products.forEach(function(p){var q=cart[p.n]||0;t+=q*p.p;c+=q});return[t,c]}
+function draw(){
+  var r=sums();
+  document.getElementById("cnt").textContent=r[1];
+  document.getElementById("ctotal").textContent=r[0];
+  clist.innerHTML="";
+  products.forEach(function(p){
+    var q=cart[p.n];if(!q)return;
+    var row=document.createElement("div");row.className="crow";
+    row.innerHTML='<span>'+p.n+'<br><small>'+p.p+' EGP</small></span><span class="qty"><button data-n="'+p.n+'" data-d="-1" aria-label="Remove one">-</button>'+q+'<button data-n="'+p.n+'" data-d="1" aria-label="Add one">+</button></span>';
+    clist.appendChild(row);
+  });
+  if(!r[1])clist.innerHTML='<p class="empty">Your cart is empty. Add a product from the shop.</p>';
+}
+function changed(){saveCart();clearOrder();draw()}
+grid.addEventListener("click",function(e){
+  var b=e.target.closest(".add");if(!b)return;
+  var n=b.dataset.n;cart[n]=(cart[n]||0)+1;changed();
+  b.textContent="Added";setTimeout(function(){b.textContent="Add to cart"},900);
+});
+clist.addEventListener("click",function(e){
+  var b=e.target.closest("button[data-n]");if(!b)return;
+  var n=b.dataset.n;cart[n]=Math.max(0,(cart[n]||0)+Number(b.dataset.d));
+  if(!cart[n])delete cart[n];changed();
+});
+["cn","cp","ca"].forEach(function(id){
+  document.getElementById(id).addEventListener("input",clearOrder);
+});
+/* Keep two open tabs showing the same cart */
+window.addEventListener("storage",function(e){
+  if(e.key===KEY){cart=loadCart();clearOrder();draw()}
+});
+document.getElementById("openCart").addEventListener("click",function(){ov.classList.add("show")});
+document.getElementById("closeCart").addEventListener("click",function(){ov.classList.remove("show")});
+ov.addEventListener("click",function(e){if(e.target===ov)ov.classList.remove("show")});
+
+/* Returns an Egyptian mobile number as 01XXXXXXXXX, or "" if it is not valid.
+   Accepts Arabic digits, spaces, dashes and the +20 country code. */
+function cleanPhone(v){
+  var s=v.replace(/[٠-٩]/g,function(d){return d.charCodeAt(0)-0x0660})
+         .replace(/[۰-۹]/g,function(d){return d.charCodeAt(0)-0x06F0})
+         .replace(/[\s\-().‎‏‪-‮]/g,"")
+         .replace(/^(\+20|0020|20(?=1))0?/,"0");
+  return /^01[0125]\d{8}$/.test(s)?s:"";
+}
+
+document.getElementById("confirm").addEventListener("click",function(){
+  var r=sums(),err=document.getElementById("err");
+  var nm=document.getElementById("cn").value.trim(),ph=document.getElementById("cp").value.trim(),ad=document.getElementById("ca").value.trim();
+  clearOrder();
+  if(!r[1]){err.textContent="Your cart is empty. Add a product first.";return}
+  if(!nm||!ph||!ad){err.textContent="Please fill in your name, phone number and address.";return}
+  var phone=cleanPhone(ph);
+  if(!phone){err.textContent="Please enter an Egyptian mobile number, like 01012345678.";return}
+  var lines=["Hi Mellow Care, I want to order:"];
+  products.forEach(function(p){var q=cart[p.n];if(q)lines.push(q+" x "+p.n+" = "+(q*p.p)+" EGP")});
+  lines.push("Total: "+r[0]+" EGP (delivery not included)","Name: "+nm,"Phone: "+phone,"Address: "+ad);
+  var text=lines.join("\n");
+  var o=document.getElementById("otext");o.value=text;document.getElementById("waBtn").href="https://wa.me/201289986862?text="+encodeURIComponent(text);document.getElementById("done").hidden=false;o.scrollIntoView({block:"center"});
+});
+
+/* Only say "Copied" when the copy really worked */
+function oldCopy(o){
+  o.focus();o.select();
+  try{return document.execCommand("copy")}catch(e){return false}
+}
+document.getElementById("copyBtn").addEventListener("click",function(){
+  var o=document.getElementById("otext"),b=this;
+  function show(ok){
+    if(!ok){o.focus();o.select()}
+    b.textContent=ok?"Copied":"Could not copy. Press and hold the text above.";
+    setTimeout(function(){b.textContent="Copy order message"},ok?1500:4000);
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(o.value).then(function(){show(true)},function(){show(oldCopy(o))});
+  }else{
+    show(oldCopy(o));
+  }
+});
+draw();
+render("all");
+</script>
+</body>
+</html>
