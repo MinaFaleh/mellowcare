@@ -68,6 +68,11 @@ footer a{color:var(--ink)}
 .wordmark{display:block;width:min(420px,100%);height:auto;margin:0 auto}
 #shop{background:#FFFFFF;padding:44px 0}
 img.pic{display:block;width:100%;height:auto;object-fit:cover}
+.info .desc{margin-bottom:6px}
+.incl{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);font-weight:500;margin-top:4px}
+.inc{margin:2px 0 0;padding-left:18px;color:var(--soft);font-size:14px}
+.inc li{margin:1px 0}
+.price{font-size:18px}
 </style>
 </head>
 <body>
@@ -86,11 +91,7 @@ img.pic{display:block;width:100%;height:auto;object-fit:cover}
 
 <section id="shop">
   <h2>Our products</h2>
-  <div class="tabs" role="group" aria-label="Filter products">
-    <button class="tab" data-f="all" aria-pressed="true">All</button>
-    <button class="tab" data-f="man" aria-pressed="false">Man</button>
-    <button class="tab" data-f="woman" aria-pressed="false">Woman</button>
-  </div>
+  <div style="height:28px"></div>
   <div class="grid" id="grid"></div>
 </section>
 
@@ -135,16 +136,10 @@ img.pic{display:block;width:100%;height:auto;object-fit:cover}
 <script>
 /* g says who the product is for: "man", "woman" or "both" */
 var products=[
- {n:"Fresh & Clean Box",c:"Bundle",g:"both",img:"fresh-clean-box.jpg",d:"Your daily essentials for a fresh & clean feeling!<br>Vanilla Shower Gel | Exfoliating Glove | Face Cleanser | Cherry Deodorant",p:799},
- {n:"The Complete Care Box",c:"Bundle",g:"both",img:"complete-care-box.jpg",d:"Your complete daily care routine for clean, soft, hydrated and refreshed skin. 🤎<br>Vaseline Aloe Soothe Body Lotion | KOLAGRA B3 Oily Skin Cleanser | Beesline Roll-On Deodorant | Telofill Body Wash & Shower",p:1560},
- {n:"Soft & Smooth Box",c:"Bundle",g:"both",img:"soft-smooth-box.jpg",d:"Your everyday essentials for soft, smooth skin and a refreshing cherry scent.<br>EVA Gold Spell Hand Cream | SHAAN Urea 10 Cream | MOOD Cherry Burst Body Splash",p:865},
- {n:"Coconut Comfort Box",c:"Bundle",g:"both",img:"coconut-comfort-box.jpg",d:"Your daily essentials for soft, hydrated skin and a sweet coconut scent.<br>SHAAN Fragrance-Free Body Milk | Coconut & Vanilla Body Mist | Telofill Hand Cream",p:937},
- {n:"Gentle Face Wash",c:"Skincare",g:"both",d:"Daily cleanser for fresh skin",p:250},
- {n:"Hydrating Moisturizer",c:"Skincare",g:"both",d:"Light cream for all skin types",p:320},
- {n:"Nourishing Hair Oil",c:"Haircare",g:"woman",d:"Adds shine and softness",p:280},
- {n:"Smooth Shampoo",c:"Haircare",g:"man",d:"Gentle for everyday use",p:220},
- {n:"Hand Cream",c:"Bodycare",g:"both",d:"Soft hands, light scent",p:150},
- {n:"Body Mist",c:"Bodycare",g:"woman",d:"A fresh scent all day",p:350}
+ {n:"Fresh & Clean Box",c:"Bundle",g:"both",img:"fresh-clean-box.jpg",d:"Your daily essentials for a fresh & clean feeling!",items:["Vanilla Shower Gel","Exfoliating Glove","Face Cleanser","Cherry Deodorant"],p:799},
+ {n:"The Complete Care Box",c:"Bundle",g:"both",img:"complete-care-box.jpg",d:"Your complete daily care routine for clean, soft, hydrated and refreshed skin.",items:["Vaseline Aloe Soothe Body Lotion","KOLAGRA B3 Oily Skin Cleanser","Beesline Roll-On Deodorant","Telofill Body Wash & Shower"],p:1560},
+ {n:"Soft & Smooth Box",c:"Bundle",g:"both",img:"soft-smooth-box.jpg",d:"Your everyday essentials for soft, smooth skin and a refreshing cherry scent.",items:["EVA Gold Spell Hand Cream","SHAAN Urea 10 Cream","MOOD Cherry Burst Body Splash"],p:865},
+ {n:"Coconut Comfort Box",c:"Bundle",g:"both",img:"coconut-comfort-box.jpg",d:"Your daily essentials for soft, hydrated skin and a sweet coconut scent.",items:["SHAAN Fragrance-Free Body Milk","Coconut & Vanilla Body Mist","Telofill Hand Cream"],p:937}
 ];
 var grid=document.getElementById("grid");
 function render(f){
@@ -152,16 +147,11 @@ function render(f){
   products.filter(function(x){return f==="all"||x.g==="both"||x.g===f}).forEach(function(x){
     var el=document.createElement("article");el.className="item";
     var pic=x.img?'<img class="pic" src="images/'+x.img+'" alt="'+x.n+'">':'<div class="pic">'+x.c+'</div>';
-    el.innerHTML=pic+'<div class="info"><h3>'+x.n+'</h3><p>'+x.d+'</p><div class="price">'+x.p+' EGP</div><button class="btn add" data-n="'+x.n+'">Add to cart</button></div>';
+    var list=(x.items||[]).map(function(i){return "<li>"+i+"</li>"}).join("");
+    el.innerHTML=pic+'<div class="info"><h3>'+x.n+'</h3><p class="desc">'+x.d+'</p>'+(list?'<div class="incl">Includes</div><ul class="inc">'+list+'</ul>':'')+'<div class="price">'+x.p.toLocaleString("en-US")+' EGP</div><button class="btn add" data-n="'+x.n+'">Add to cart</button></div>';
     grid.appendChild(el);
   });
 }
-document.querySelectorAll(".tab").forEach(function(b){
-  b.addEventListener("click",function(){
-    document.querySelectorAll(".tab").forEach(function(t){t.setAttribute("aria-pressed",t===b)});
-    render(b.dataset.f);
-  });
-});
 var ov=document.getElementById("ov"),clist=document.getElementById("clist");
 
 /* The cart is saved in this browser, so a refresh does not lose it */
