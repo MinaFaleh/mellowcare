@@ -126,7 +126,7 @@ img.pic{display:block;width:100%;height:auto;object-fit:cover}
   <div id="done" hidden>
     <p class="note">Your order is ready. Tap Send on WhatsApp and press Send. You can also copy it and send it on Instagram.</p>
     <textarea id="otext" rows="8" readonly></textarea>
-    <a class="btn" id="waBtn" href="https://wa.me/201289986862" target="_blank" rel="noopener">Send on WhatsApp</a>
+    <a class="btn" id="waBtn" href="https://wa.me/201080011966" target="_blank" rel="noopener">Send on WhatsApp</a>
     <button class="btn" id="copyBtn">Copy order message</button>
     <a class="btn" href="https://ig.me/m/themellowcare" target="_blank" rel="noopener">Open Instagram chat</a>
   </div>
@@ -174,7 +174,7 @@ var cart=loadCart();
 function clearOrder(){
   document.getElementById("done").hidden=true;
   document.getElementById("otext").value="";
-  document.getElementById("waBtn").href="https://wa.me/201289986862";
+  document.getElementById("waBtn").href="https://wa.me/201080011966";
   document.getElementById("err").textContent="";
 }
 
@@ -236,7 +236,7 @@ document.getElementById("confirm").addEventListener("click",function(){
   products.forEach(function(p){var q=cart[p.n];if(q)lines.push(q+" x "+p.n+" = "+(q*p.p)+" EGP")});
   lines.push("Total: "+r[0]+" EGP (delivery not included)","Name: "+nm,"Phone: "+phone,"Address: "+ad);
   var text=lines.join("\n");
-  var o=document.getElementById("otext");o.value=text;document.getElementById("waBtn").href="https://wa.me/201289986862?text="+encodeURIComponent(text);document.getElementById("done").hidden=false;o.scrollIntoView({block:"center"});
+  var o=document.getElementById("otext");o.value=text;document.getElementById("waBtn").href="https://wa.me/201080011966?text="+encodeURIComponent(text);document.getElementById("done").hidden=false;o.scrollIntoView({block:"center"});
 });
 
 /* Only say "Copied" when the copy really worked */
