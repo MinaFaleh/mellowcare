@@ -1,6 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
-<head>
+<html lang="en" dir="ltr" data-twin="checkout-ar.html"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Checkout | Mellow Care</title>
@@ -9,6 +8,7 @@
 <!-- The picture people see when this link is shared. If the website address changes, change it here too. -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mellow Care">
+<meta property="og:locale" content="en_US">
 <meta property="og:title" content="Checkout | Mellow Care">
 <meta property="og:description" content="Send your Mellow Care order on WhatsApp.">
 <meta property="og:image" content="https://minafaleh.github.io/mellowcare/images/share.jpg">
@@ -18,44 +18,49 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='238 -14 240 240'%3E%3Crect x='238' y='-14' width='240' height='240' rx='56' fill='%23FAF1E8'/%3E%3Cpath fill='%23604635' d='M274.1 201.2C273.9 196.3 279.4 179.0 285.2 166.0C300.5 131.3 325.5 104.4 365.2 79.5C372.2 75.1 377.7 71.4 377.6 71.2C376.7 70.3 340.7 89.0 331.7 95.0C315.2 106.1 299.5 122.0 291.9 135.6C290.2 138.6 288.7 141.0 288.6 141.0C288.5 141.0 288.4 134.1 288.5 125.8C288.8 94.9 299.1 73.5 321.4 57.0C336.6 45.9 349.0 41.3 383.5 34.0C405.5 29.4 425.6 21.4 437.1 12.7C439.9 10.6 442.4 9.1 442.6 9.3C443.5 10.2 433.1 48.2 428.2 61.5C416.5 93.8 392.3 119.2 362.8 130.1C355.7 132.7 351.1 133.9 330.5 138.6C305.5 144.3 291.6 159.3 276.9 196.5C275.3 200.6 274.1 202.5 274.1 201.2Z'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="images/icon.png">
-<script>try{var l=new URLSearchParams(location.search).get("lang")||JSON.parse(localStorage.getItem("mellowcare-lang")),d=document.documentElement;if(l==="ar"){d.lang="ar";d.dir="rtl";d.classList.add("wait");setTimeout(function(){d.classList.remove("wait")},2500)}}catch(e){}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="store.css?v=3">
+<script>/* A phone set to Arabic, or someone who chose Arabic before, goes to the Arabic page. The choice in the header always wins. */(function(d){try{var s=JSON.parse(localStorage.getItem("mellowcare-lang")),q=new URLSearchParams(location.search).get("lang"),l=q||s||(/^ar/i.test(navigator.language)?"ar":"en"),twin=d.getAttribute("data-twin");if(q==="en"||q==="ar")localStorage.setItem("mellowcare-lang",JSON.stringify(q));if(d.lang==="en"?l==="ar":q==="en"){d.classList.add("wait");setTimeout(function(){d.classList.remove("wait")},2500);if(twin)location.replace(twin+location.hash);else{d.lang="ar";d.dir="rtl"}}}catch(e){}})(document.documentElement);/* If a phone skips the page animation, that is fine: no message needed. */addEventListener("unhandledrejection",function(e){if(/transition/i.test(e.reason&&e.reason.message))e.preventDefault()});</script>
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="fonts/jost-400.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="preload" href="fonts/cormorant-600.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="stylesheet" href="store.css?v=4">
+<noscript><style>.buy,#now{display:none!important}</style></noscript>
 <meta name="robots" content="noindex">
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="leaf" viewBox="268 4 180 204"><path fill="currentColor" d="M274.1 201.2C273.9 196.3 279.4 179.0 285.2 166.0C300.5 131.3 325.5 104.4 365.2 79.5C372.2 75.1 377.7 71.4 377.6 71.2C376.7 70.3 340.7 89.0 331.7 95.0C315.2 106.1 299.5 122.0 291.9 135.6C290.2 138.6 288.7 141.0 288.6 141.0C288.5 141.0 288.4 134.1 288.5 125.8C288.8 94.9 299.1 73.5 321.4 57.0C336.6 45.9 349.0 41.3 383.5 34.0C405.5 29.4 425.6 21.4 437.1 12.7C439.9 10.6 442.4 9.1 442.6 9.3C443.5 10.2 433.1 48.2 428.2 61.5C416.5 93.8 392.3 119.2 362.8 130.1C355.7 132.7 351.1 133.9 330.5 138.6C305.5 144.3 291.6 159.3 276.9 196.5C275.3 200.6 274.1 202.5 274.1 201.2Z"></path></symbol></svg>
 <a class="skip" href="#main" data-t="skip">Skip to the page</a>
 <div class="ann" data-t="ann">We deliver anywhere in Egypt</div>
 <header class="top"><div class="wrap">
-  <button class="ic menu" type="button" data-go="menu" data-l="menu" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <button class="ic menu" type="button" data-go="menu" data-l="menu" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
   <a class="logo" href="index.html" lang="en">Mellow Care</a>
   <nav aria-label="Main"><a href="index.html#shop" data-t="nShop">Shop</a><a href="index.html#about" data-t="nAbout">About</a><a href="index.html#order" data-t="nHow">How to order</a><a href="index.html#questions" data-t="nFaq">Questions</a></nav>
-  <div class="tools"><button class="lang" type="button" lang="ar">عربي</button><button class="ic" type="button" data-go="search" data-l="search" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg></button><button class="ic" id="cartBtn" type="button" data-go="cart" aria-label="Cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l1 12.5H4L5 8Z"/><path d="M8.5 10.5V7a3.5 3.5 0 0 1 7 0v3.5" stroke-linecap="round"/></svg><span class="cnt" id="cnt" hidden>0</span></button></div>
+  <div class="tools"><a class="lang" href="checkout-ar.html" lang="ar" hreflang="ar">عربي</a><button class="ic" type="button" data-go="search" data-l="search" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"></circle><path d="m15 15 5 5"></path></svg></button><button class="ic" id="cartBtn" type="button" data-go="cart" aria-label="Cart. 0 items in your cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l1 12.5H4L5 8Z"></path><path d="M8.5 10.5V7a3.5 3.5 0 0 1 7 0v3.5" stroke-linecap="round"></path></svg><span class="cnt" id="cnt" hidden="">0</span></button></div>
 </div></header>
 
 <main class="wrap" id="main">
 <h1 class="co-h" data-t="checkout">Checkout</h1>
-<div class="none" data-empty hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l1 12.5H4L5 8Z"/><path d="M8.5 10.5V7a3.5 3.5 0 0 1 7 0v3.5" stroke-linecap="round"/></svg><p data-t="empty">Your cart is empty.</p><a class="btn" href="index.html#shop" data-t="seeP">See our products</a></div>
-<div class="co" data-full hidden>
-  <form id="form" novalidate>
+<div class="none" data-empty="" hidden=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l1 12.5H4L5 8Z"></path><path d="M8.5 10.5V7a3.5 3.5 0 0 1 7 0v3.5" stroke-linecap="round"></path></svg><p data-t="empty">Your cart is empty.</p><a class="btn" href="index.html#shop" data-t="seeP">See our products</a></div>
+<div class="none" id="thanks" tabindex="-1" hidden=""><h2 data-t="tyH">Thank you</h2><p data-t="tyP">We will reply in the chat to confirm your boxes, the delivery cost and how you pay.</p><a class="btn" href="index.html#shop" data-t="seeP">See our products</a></div>
+<noscript><p class="nojs">To order, send us the box name on WhatsApp: <a href="https://wa.me/201080011966">01080011966</a></p></noscript>
+<div class="co" data-full="" hidden="">
+  <form id="form" novalidate="">
     <h2 data-t="details">Your details</h2>
-    <label class="f"><span data-t="fName">Name</span><input id="cn" name="name" autocomplete="name" aria-describedby="cnE"></label><p class="e" id="cnE" hidden></p>
-    <label class="f"><span data-t="fPhone">Mobile number</span><input id="cp" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="01012345678" dir="ltr" aria-describedby="cpE"></label><p class="e" id="cpE" hidden></p>
-    <label class="f"><span data-t="fGov">Governorate</span><select id="cg" name="gov" autocomplete="address-level1" aria-describedby="cgE"></select></label><p class="e" id="cgE" hidden></p>
-    <label class="f"><span data-t="fAddr">Address</span><textarea id="ca" name="address" rows="2" autocomplete="street-address" aria-describedby="caE"></textarea></label><p class="e" id="caE" hidden></p>
-    <label class="f"><span data-t="fNote">Note for us (optional)</span><textarea id="co" name="note" rows="2"></textarea></label>
+    <label class="f"><span data-t="fName">Name</span><input id="cn" name="name" autocomplete="name" aria-describedby="cnE"></label><p class="e" id="cnE" hidden=""></p>
+    <label class="f"><span data-t="fPhone">Mobile number</span><input id="cp" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="01012345678" dir="ltr" aria-describedby="cpE"></label><p class="e" id="cpE" hidden=""></p>
+    <label class="f"><span data-t="fGov">Governorate</span><select id="cg" name="gov" autocomplete="address-level1" aria-describedby="cgE"><option value="">Choose your governorate</option><option value="Cairo">Cairo</option><option value="Giza">Giza</option><option value="Alexandria">Alexandria</option><option value="Aswan">Aswan</option><option value="Assiut">Assiut</option><option value="Beheira">Beheira</option><option value="Beni Suef">Beni Suef</option><option value="Dakahlia">Dakahlia</option><option value="Damietta">Damietta</option><option value="Fayoum">Fayoum</option><option value="Gharbia">Gharbia</option><option value="Ismailia">Ismailia</option><option value="Kafr El Sheikh">Kafr El Sheikh</option><option value="Luxor">Luxor</option><option value="Matrouh">Matrouh</option><option value="Minya">Minya</option><option value="Monufia">Monufia</option><option value="New Valley">New Valley</option><option value="North Sinai">North Sinai</option><option value="Port Said">Port Said</option><option value="Qalyubia">Qalyubia</option><option value="Qena">Qena</option><option value="Red Sea">Red Sea</option><option value="Sharqia">Sharqia</option><option value="Sohag">Sohag</option><option value="South Sinai">South Sinai</option><option value="Suez">Suez</option></select></label><p class="e" id="cgE" hidden=""></p>
+    <label class="f"><span data-t="fAddr">Address</span><small id="caH" data-t="hAddr">Area, street, building, floor and apartment</small><textarea id="ca" name="address" rows="2" autocomplete="street-address" aria-describedby="caH caE"></textarea></label><p class="e" id="caE" hidden=""></p>
+    <label class="f"><span data-t="fNote">Note for us (optional)</span><textarea id="co" name="note" rows="2" placeholder="Is it a gift? Tell us here."></textarea></label>
+    <p class="small" style="margin-top:14px" data-t="safeD">Your details stay on this device until you send the order.</p>
     <a class="btn wide send" id="send" role="button" target="_blank" rel="noopener" href="https://wa.me/201080011966" data-t="send">Send order on WhatsApp</a>
     <p class="small" data-t="sendP">WhatsApp opens with your order written. Press Send there to finish.</p>
     <button class="btn wide quiet" id="copy" type="button" style="margin-top:14px" data-t="copy">Copy order message</button>
-    <div class="done" id="done" tabindex="-1" hidden>
+    <div class="done" id="done" tabindex="-1" hidden="">
       <strong id="doneH"></strong><p id="doneP"></p>
       <a class="btn wide quiet" target="_blank" rel="noopener" href="https://ig.me/m/themellowcare" data-t="openIg">Open Instagram chat</a>
       <button class="btn wide quiet" type="button" id="clear" data-t="clear">I sent it, empty my cart</button>
     </div>
   </form>
-  <div class="sum"><h2 data-t="order">Your order</h2><div data-rows></div><div class="tot"><span data-t="total">Total</span><span data-tot></span></div><p class="small" data-t="noDel">Delivery is not included. We tell you the cost when we confirm.</p></div>
+  <div class="side"><div class="sum"><h2 data-t="order">Your order</h2><div data-rows=""></div><div class="tot"><span data-t="total">Total</span><span data-tot="">0 EGP</span></div><p class="small" data-t="noDel">Delivery is not included. We tell you the cost when we confirm.</p></div><div class="next"><h3 data-t="nextH">What happens next</h3><ol class="use"><li><span data-t="n1">You press Send in WhatsApp.</span></li><li><span data-t="n2">We confirm the boxes, the delivery cost and how you pay.</span></li><li><span data-t="n3">We deliver your order to you.</span></li></ol></div></div>
 </div>
 </main>
 
@@ -64,25 +69,27 @@
     <div><a class="logo" href="index.html" lang="en">Mellow Care</a><p data-t="fp">Daily care for skin and body, for him and her.</p></div>
     <div><h3 data-t="fBoxes">Boxes</h3><ul><li><a href="fresh-clean-box.html"><bdi>Fresh &amp; Clean Box</bdi></a></li><li><a href="complete-care-box.html"><bdi>The Complete Care Box</bdi></a></li><li><a href="soft-smooth-box.html"><bdi>Soft &amp; Smooth Box</bdi></a></li><li><a href="coconut-comfort-box.html"><bdi>Coconut Comfort Box</bdi></a></li></ul></div>
     <div><h3 data-t="fHelp">Help</h3><ul><li><a href="index.html#order" data-t="nHow">How to order</a></li><li><a href="index.html#questions" data-t="nFaq">Questions</a></li><li><a href="index.html#about" data-t="nAbout">About</a></li></ul></div>
-    <div><h3 data-t="fTalk">Talk to us</h3><ul><li><a data-wa href="https://wa.me/201080011966" target="_blank" rel="noopener"><span data-t="wa">WhatsApp</span> <bdi>01080011966</bdi></a></li><li><a href="https://www.instagram.com/themellowcare/" target="_blank" rel="noopener"><span data-t="ig">Instagram</span> <bdi>@themellowcare</bdi></a></li></ul></div>
+    <div><h3 data-t="fTalk">Talk to us</h3><ul><li><a data-wa="" href="https://wa.me/201080011966?text=Hi%20Mellow%20Care%2C%20I%20have%20a%20question." target="_blank" rel="noopener"><span data-t="wa">WhatsApp</span> <bdi>01080011966</bdi></a></li><li><a href="https://www.instagram.com/themellowcare/" target="_blank" rel="noopener"><span data-t="ig">Instagram</span> <bdi>@themellowcare</bdi></a></li></ul></div>
   </div>
-  <p class="copy">&copy; <span id="yr">2026</span> <bdi>Mellow Care</bdi></p>
+  <p class="copy">© <span id="yr">2026</span> <bdi>Mellow Care</bdi></p>
 </div></footer>
 
 <div class="sr" role="status" id="live"></div>
-<textarea class="sr" id="tmp" tabindex="-1" aria-hidden="true" readonly></textarea>
+<textarea class="sr" id="tmp" tabindex="-1" aria-hidden="true" readonly=""></textarea>
 
-<dialog id="menuDlg" aria-labelledby="menuH"><div class="ch"><h2 id="menuH" data-t="menu">Menu</h2><button class="x" type="button" data-close data-l="close" aria-label="Close"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="m2 2 12 12M14 2 2 14"/></svg></button></div>
+<dialog id="menuDlg" aria-labelledby="menuH"><div class="ch"><h2 id="menuH" data-t="menu">Menu</h2><button class="x" type="button" data-close="" data-l="close" aria-label="Close"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="m2 2 12 12M14 2 2 14"></path></svg></button></div>
   <a class="m" href="index.html#shop" data-t="nShop">Shop</a><a class="m" href="index.html#about" data-t="nAbout">About</a><a class="m" href="index.html#order" data-t="nHow">How to order</a><a class="m" href="index.html#questions" data-t="nFaq">Questions</a>
-  <div class="ways"><a data-wa href="https://wa.me/201080011966" target="_blank" rel="noopener"><span data-t="wa">WhatsApp</span> <bdi>01080011966</bdi></a><a href="https://www.instagram.com/themellowcare/" target="_blank" rel="noopener"><span data-t="ig">Instagram</span> <bdi>@themellowcare</bdi></a></div>
+  <div class="ways"><a data-wa="" href="https://wa.me/201080011966?text=Hi%20Mellow%20Care%2C%20I%20have%20a%20question." target="_blank" rel="noopener"><span data-t="wa">WhatsApp</span> <bdi>01080011966</bdi></a><a href="https://www.instagram.com/themellowcare/" target="_blank" rel="noopener"><span data-t="ig">Instagram</span> <bdi>@themellowcare</bdi></a></div>
 </dialog>
 
-<dialog id="searchDlg" data-l="search" aria-label="Search"><form class="ch" id="sform" role="search"><label class="f"><input id="q" type="search" autocomplete="off" aria-label="Search for a box or a product" placeholder="Search for a box or a product"></label><button class="x" type="button" data-close data-l="close" aria-label="Close"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="m2 2 12 12M14 2 2 14"/></svg></button></form><div class="res" id="res"></div></dialog>
+<dialog id="searchDlg" data-l="search" aria-label="Search"><form class="ch" id="sform" role="search"><label class="f"><input id="q" type="search" autocomplete="off" aria-label="Search for a box or a product" placeholder="Search for a box or a product"></label><button class="x" type="button" data-close="" data-l="close" aria-label="Close"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="m2 2 12 12M14 2 2 14"></path></svg></button></form><div class="res" id="res"></div></dialog>
 
-<dialog id="cartDlg" aria-labelledby="cartH"><div class="ch"><h2 id="cartH" data-t="yourCart">Your cart</h2><button class="x" type="button" data-close data-l="close" aria-label="Close"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="m2 2 12 12M14 2 2 14"/></svg></button></div>
-  <div class="scroll"><div class="none" data-empty><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l1 12.5H4L5 8Z"/><path d="M8.5 10.5V7a3.5 3.5 0 0 1 7 0v3.5" stroke-linecap="round"/></svg><p data-t="empty">Your cart is empty.</p><a class="btn" href="index.html#shop" data-t="seeP">See our products</a></div><div data-rows data-full></div></div>
-  <div class="cf" data-full hidden><div class="tot"><span data-t="total">Total</span><span data-tot></span></div><p class="small" data-t="noDel">Delivery is not included. We tell you the cost when we confirm.</p><a class="btn wide" href="checkout.html" data-t="checkout">Checkout</a></div>
+<dialog id="cartDlg" aria-labelledby="cartH"><div class="ch"><h2 id="cartH" data-t="yourCart">Your cart</h2><button class="x" type="button" data-close="" data-l="close" aria-label="Close"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="m2 2 12 12M14 2 2 14"></path></svg></button></div>
+  <div class="scroll"><div class="none" data-empty=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l1 12.5H4L5 8Z"></path><path d="M8.5 10.5V7a3.5 3.5 0 0 1 7 0v3.5" stroke-linecap="round"></path></svg><p data-t="empty">Your cart is empty.</p><a class="btn" href="index.html#shop" data-t="seeP">See our products</a></div><div data-rows="" data-full="" hidden=""></div><div class="more-b" id="more"></div></div>
+  <div class="cf" data-full="" hidden=""><div class="tot"><span data-t="total">Total</span><span data-tot="">0 EGP</span></div><p class="small" data-t="noDel">Delivery is not included. We tell you the cost when we confirm.</p><a class="btn wide" href="checkout.html" data-t="checkout">Checkout</a></div>
 </dialog>
-<script src="store.js?v=3"></script>
-</body>
-</html>
+<script type="speculationrules">{"prefetch":[{"where":{"selector_matches":"a.card, .wants a, .cf a"},"eagerness":"moderate"}]}</script>
+<script src="store.js?v=4"></script>
+
+
+</body></html>
